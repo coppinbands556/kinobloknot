@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Киноблокнот</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="secret-import-zone" title="Secret Import Zone"></div>
+    <div id="secret-log-zone" title="Secret Event Log"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1><span class="header-logo-accent">Кино</span>блокнот</h1>
+            <div id="hidden-menu-trigger" class="hidden-menu-trigger" title="Статистика просмотра">☰</div>
+        </header>
+
+        <div id="hidden-menu" class="hidden-menu">
+            <div class="hidden-menu-content">
+                <div class="hidden-menu-header">
+                    <h3>Статистика просмотра</h3>
+                    <button id="close-hidden-menu" class="close-hidden-menu">×</button>
+                </div>
+                <div class="hidden-menu-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Количество просмотренных фильмов:</span>
+                        <span id="total-movies" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Средняя оценка:</span>
+                        <span id="average-rating" class="stat-value">0.0</span>
+                    </div>
+                </div>
+                <div class="hidden-menu-actions">
+                    <button id="export-data-btn" class="menu-action-btn">Экспорт списка</button>
+                    <button id="delete-all-btn" class="menu-action-btn neutral">Удалить список фильмов</button>
+                </div>
+                <div class="hidden-menu-list">
+                    <div id="hidden-movie-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <main>
+            <form id="movie-form" class="movie-form" novalidate>
+                <div id="title-input-container" class="input-with-clear">
+                    <input type="text" id="title-input" placeholder="Название фильма" required autocomplete="off">
+                    <span id="clear-title-btn" class="clear-input-btn" title="Очистить название">×</span>
+                </div>
+                <input type="number" id="year-input" placeholder="Год" min="1888" max="2099" required>
+                
+                <div id="rating-input-wrapper" class="rating-wrapper">
+                    <div class="rating-text-display-container">
+                        <span id="rating-text-display" class="rating-text-display"></span>
+                    </div>
+                    <div id="rating-input-container" class="star-rating-input-container">
+                        <span class="rating-label">Оценка:</span>
+                        <div id="star-input" class="star-input"></div>
+                        <span id="rating-value-display" class="rating-value-display">0</span>
+                    </div>
+                </div>
+                
+                <button type="submit" id="add-movie-btn">Добавить</button>
+            </form>
+
+            <div class="view-controls">
+                <button id="show-watched-btn" class="active">Просмотрено</button>
+                <button id="show-watchlist-btn">Хочу посмотреть</button>
+            </div>
+
+            <div class="sort-controls">
+                <span>Сортировать:</span>
+                <button id="sort-title-btn">по названию</button>
+                <button id="sort-year-btn">по году</button>
+                <button id="sort-rating-btn">по оценке</button>
+            </div>
+
+            <div id="search-container">
+                <input type="text" id="search-input" placeholder="Найти фильм по названию...">
+                <button id="clear-search-btn" class="clear-search-btn" title="Очистить поиск">×</button>
+            </div>
+
+            <div id="movie-list">
+            </div>
+
+            <div id="pagination-controls" class="pagination-controls">
+            </div>
+        </main>
+    </div>
+    
+    <div id="rate-movie-modal" class="review-modal">
+        <div class="review-modal-content">
+            <div class="review-modal-header">
+                <h3 id="rate-movie-modal-title">Оценить фильм</h3>
+                <button id="close-rate-movie-modal" class="close-review-modal">×</button>
+            </div>
+            <div class="review-body">
+                <form id="rate-movie-form">
+                    <div class="form-group">
+                        <label for="rate-movie-year-input">Год фильма:</label>
+                        <input type="number" id="rate-movie-year-input" placeholder="Год" min="1888" max="2099" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Оценка:</label>
+                        <div class="rating-wrapper">
+                            <div class="rating-text-display-container">
+                                <span id="rate-movie-rating-text-display" class="rating-text-display"></span>
+                            </div>
+                            <div id="rate-movie-star-input-container" class="star-rating-input-container">
+                               <div id="rate-movie-star-input" class="star-input"></div>
+                               <span id="rate-movie-rating-value-display" class="rating-value-display">0</span>
+                           </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="review-modal-actions">
+                <button id="rate-later-btn" class="menu-action-btn neutral">Оценить позже</button>
+                <button id="save-rating-btn" class="save-review-btn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="review-modal" class="review-modal">
+        <div class="review-modal-content">
+            <div class="review-modal-header">
+                <h3 id="review-modal-title">Рецензия для...</h3>
+                <button id="close-review-modal" class="close-review-modal">×</button>
+            </div>
+            <div class="review-body">
+                <div id="review-display-container" title="Нажмите для редактирования"></div>
+                <input type="text" id="review-title-input" class="review-title-input" placeholder="Заголовок вашей рецензии...">
+                <textarea id="review-textarea" placeholder="Напишите вашу рецензию здесь..."></textarea>
+            </div>
+            <div class="review-modal-actions">
+                <button id="save-review-btn" class="save-review-btn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="event-log-modal" class="review-modal">
+        <div class="review-modal-content">
+            <div class="review-modal-header">
+                <h3 id="event-log-modal-title">Журнал событий</h3>
+                <button id="close-event-log-modal" class="close-review-modal">×</button>
+            </div>
+            <div class="review-body">
+                <div id="event-log-display">Событий еще не было.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
